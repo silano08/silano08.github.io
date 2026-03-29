@@ -1,0 +1,65 @@
+---
+import { getLangFromUrl, getLocalizedPath } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<nav class="nav">
+  <a href={getLocalizedPath(lang)} class="nav-logo">silano08</a>
+  <div class="nav-lang">
+    <a
+      href={getLocalizedPath('ko')}
+      class:list={['nav-lang-item', { active: lang === 'ko' }]}
+    >
+      KO
+    </a>
+    <span class="nav-lang-sep">/</span>
+    <a
+      href={getLocalizedPath('en')}
+      class:list={['nav-lang-item', { active: lang === 'en' }]}
+    >
+      EN
+    </a>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background: var(--color-bg);
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.5px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .nav-lang {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .nav-lang-item {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .nav-lang-item.active {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .nav-lang-sep {
+    color: var(--color-divider);
+  }
+</style>
