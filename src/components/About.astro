@@ -1,0 +1,35 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+function toBold(text: string): string {
+  return text.replace(/\{([^}]+)\}/g, '<strong>$1</strong>');
+}
+---
+
+<section class="about">
+  <p class="section-label">{t.about.label}</p>
+  <p class="about-text">{t.about.p1}</p>
+  <p class="about-text" set:html={toBold(t.about.p2)} />
+</section>
+
+<style>
+  .about {
+    padding: var(--section-padding) 0;
+  }
+
+  .about-text {
+    color: #444;
+    margin-bottom: 16px;
+  }
+
+  .about-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-text :global(strong) {
+    color: var(--color-text);
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const stacks = [
+  { label: t.stack.backend, items: ['Java / Kotlin', 'Spring Boot (Web, WebFlux, Security)', 'JPA · QueryDSL'] },
+  { label: t.stack.architecture, items: ['MSA · DDD', 'API Gateway · BFF', 'Keycloak'] },
+  { label: t.stack.infra, items: ['Docker · Nginx', 'PostgreSQL · MySQL', 'Prometheus · Grafana'] },
+  { label: t.stack.ai, items: ['vLLM 모델 서빙', 'OpenAI-compatible API'] },
+];
+---
+
+<section class="stack">
+  <p class="section-label">{t.stack.label}</p>
+  <div class="stack-grid">
+    {stacks.map((group) => (
+      <div class="stack-group">
+        <p class="stack-category">{group.label}</p>
+        <ul class="stack-list">
+          {group.items.map((item) => (
+            <li class="stack-item">● {item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stack {
+    padding: var(--section-padding) 0;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .stack-category {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .stack-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stack-item {
+    font-size: 14px;
+    color: #333;
+  }
+
+  @media (max-width: 640px) {
+    .stack-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

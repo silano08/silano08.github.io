@@ -1,0 +1,61 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="hero">
+  <h1 class="hero-title">
+    {t.hero.title1}<br />
+    <span class="hero-accent">{t.hero.title2}<br />{t.hero.title3}</span>
+  </h1>
+  <p class="hero-subtitle">{t.hero.subtitle}</p>
+  <div class="hero-links">
+    <a href="https://github.com/silano08" target="_blank" rel="noopener">{t.hero.github} ↗</a>
+    <a href="https://lets-do-the-odessey.tistory.com/" target="_blank" rel="noopener">{t.hero.blog} ↗</a>
+    <a href="mailto:silano08@gmail.com">{t.hero.email} ↗</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 72px 0 48px;
+  }
+
+  .hero-title {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .hero-accent {
+    color: var(--color-accent);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    white-space: pre-line;
+  }
+
+  .hero-links {
+    margin-top: 28px;
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .hero-title {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+    }
+  }
+</style>
