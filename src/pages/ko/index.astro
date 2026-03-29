@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Hero from '@/components/Hero.astro';
+import About from '@/components/About.astro';
+import Stack from '@/components/Stack.astro';
+import Experience from '@/components/Experience.astro';
+import Projects from '@/components/Projects.astro';
+import Writing from '@/components/Writing.astro';
+import Footer from '@/components/Footer.astro';
+import FadeIn from '@/components/FadeIn.astro';
+---
+
+<BaseLayout title="silano08 — Backend Engineer">
+  <Nav />
+  <main>
+    <Hero />
+    <hr class="divider" />
+    <FadeIn><About /></FadeIn>
+    <hr class="divider" />
+    <FadeIn><Stack /></FadeIn>
+    <hr class="divider" />
+    <FadeIn><Experience /></FadeIn>
+    <hr class="divider" />
+    <FadeIn><Projects /></FadeIn>
+    <hr class="divider" />
+    <FadeIn><Writing /></FadeIn>
+  </main>
+  <Footer />
+</BaseLayout>
