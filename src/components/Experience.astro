@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="experience">
+  <p class="section-label">{t.experience.label}</p>
+  <div class="experience-list">
+    {t.experience.items.map((item) => (
+      <div class="experience-item">
+        <h3 class="experience-title">{item.title}</h3>
+        <p class="experience-desc">{item.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding: var(--section-padding) 0;
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .experience-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .experience-desc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+</style>

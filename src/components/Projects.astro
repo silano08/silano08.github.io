@@ -1,0 +1,71 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="projects">
+  <p class="section-label">{t.projects.label}</p>
+  <div class="projects-list">
+    {t.projects.items.map((item, i) => (
+      <div class:list={['project-item', { 'project-border': i > 0 }]}>
+        <div class="project-header">
+          {item.link ? (
+            <a href={item.link} target="_blank" rel="noopener" class="project-name">{item.name}</a>
+          ) : (
+            <span class="project-name">{item.name}</span>
+          )}
+          <span class="project-tags">{item.tags}</span>
+        </div>
+        {item.desc && <p class="project-desc">{item.desc}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding: var(--section-padding) 0;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .project-border {
+    border-top: 1px solid #f8f8f8;
+    padding-top: 20px;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  a.project-name:hover {
+    color: var(--color-accent);
+  }
+
+  .project-tags {
+    font-size: 12px;
+    color: var(--color-accent);
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 6px;
+  }
+</style>
